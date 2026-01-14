@@ -63,6 +63,6 @@ public class Medicament {
 	@NonNull
 	@ToString.Exclude
 
-	private Categorie categorie ;
+	private Categorie categorie;
 
 }
