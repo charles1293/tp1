@@ -1,57 +1,85 @@
 package pharmacie.entity;
 
-import jakarta.persistence.*;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
-import lombok.*;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * Entité représentant une commande de médicaments.
- * Une commande est passée par un dispensaire et contient plusieurs lignes.
- */
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
 @Entity
 @Getter @Setter @NoArgsConstructor @RequiredArgsConstructor @ToString
+
 public class Commande {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Setter(AccessLevel.NONE) // la clé est auto-générée par la BD, On ne veut pas de "setter"
-    private Integer numero;
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Setter(AccessLevel.NONE) // la clé est autogénérée par la BD, On ne veut pas de "setter"
+	private Integer numero = null;
 
     @NonNull
-    @PastOrPresent
-    private LocalDate saisiele;
+    @NotNull
+    @Column(name = "SAISIELE")
+    private Date saisiele;
 
-    @PastOrPresent
-    private LocalDate envoyeele;
+    @Column(name = "ENVOYELE")
+    private Date envoyele;
 
     @PositiveOrZero
-    @Digits(integer = 10, fraction = 2)
-    private BigDecimal port;
-
-    @NonNull
-    @Size(max = 255)
-    @Column(length = 255)
-    private String destinataire;
-
-    @Embedded
-    @Valid
-    private AdressePostale adresseLivraison;
+	private int port = 0;
 
     @PositiveOrZero
-    @DecimalMax(value = "100.00")
-    @Digits(integer = 3, fraction = 2)
-    private BigDecimal remise;
+	private int remise = 0;
 
-    @ToString.Exclude
-    @ManyToOne(optional = false)
-    @NonNull
-    private Dispensaire dispensaire;
+    @ManyToOne
+	private Dispensaire dispensaire;
+
+	@NotBlank
+	@Size(max = 255)
+	@Column(length = 255)
+	private String code_postal;
+
+	@NotBlank
+	@Size(max = 100)
+	@Column(length = 100)
+	private String pays;
+
+	@NotBlank
+	@Size(max = 100)
+	@Column(length = 100)
+	private String ville;
+
+	@NotBlank
+	@Size(max = 255)
+	@Column(length = 255)
+	private String adresse;
+
+	@NotBlank
+	@Size(max = 100)
+	@Column(length = 100)
+	private String region;
+
+	@NotBlank
+	@Size(max = 255)
+	@Column(length = 255)
+	private String destinataire;
 
     @ToString.Exclude
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "commande")
